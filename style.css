@@ -1,0 +1,1794 @@
+:root {
+    --bg-main: #0B0E17;
+    --primary: #7C3AED;
+    --accent: #06B6D4;
+    --text-main: #FFFFFF;
+    --card-bg: #151B2B;
+    --text-secondary: #CBD5E1;
+    --border-color: #293247;
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: #0B0E17;
+}
+
+
+/* HEADER */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(21, 27, 43, 0.96);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+
+
+/* NAVIGATION - RIGHT SIDE */
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 25px;
+    margin-left: auto;
+    margin-right: 30px;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+/* LOGO - LEFT SIDE */
+.logo {
+    color: white;
+    font-weight: 800;
+    white-space: nowrap;
+    margin-left: 0;
+    flex-shrink: 0;
+}
+
+
+/* NAVIGATION LINKS */
+header nav a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    padding: 10px 0;
+    white-space: nowrap;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+/* HOVER */
+header nav a:hover {
+    color: #06B6D4;
+}
+
+/* UNDERLINE ANIMATION */
+header nav a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background: #06B6D4;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #06B6D4;
+    transform: translateX(-50%);
+    transition: width 0.35s ease;
+}
+
+header nav a:hover::after {
+    width: 100%;
+}
+
+/* Active page is indicated by the .active navigation class. */
+
+/* GENERAL PAGE DESIGN */
+
+.page {
+    min-height: 100vh;
+    padding: 130px 8% 70px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #22203A 0%,
+            #17172A 35%,
+            #101421 65%,
+            #0B0E17 100%
+        );
+}
+
+/* TEXT */
+
+.content {
+    flex: 1;
+}
+
+h1, h2 {
+    color: #A78BFA;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: clamp(40px, 5vw, 70px);
+}
+
+h2 {
+    font-size: clamp(42px, 5vw, 68px);
+}
+
+h3 {
+    font-size: 27px;
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+h4 {
+    color: #A78BFA;
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 35px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* MEDIA AREA */
+
+.media {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.image-placeholder,
+.video-placeholder {
+    width: 100%;
+    min-height: 210px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(21, 27, 43, 0.92);
+    border: 2px dashed #06B6D4;
+    border-radius: 8px;
+
+    color: #C4B5FD;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 20px;
+}
+
+.video-placeholder {
+    min-height: 300px;
+}
+
+/* DESCRIPTION BOX */
+
+.description {
+    background: rgba(21, 27, 43, 0.94);
+    border-radius: 25px;
+    padding: 25px 30px;
+
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 520px;
+}
+
+/* PAGE 1 */
+
+.home .content {
+    flex: 1.1;
+}
+
+.home .media {
+    flex: 0.9;
+}
+
+/* PAGE 1 IMAGE ON TOP */
+
+.home-media {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 43%;
+    flex: 0.9;
+}
+
+.home-image {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border: 2px solid #7C3AED;
+    border-radius: 0;
+}
+
+.home-image img {
+    width: 100%;
+    height: 130%;
+    object-fit: cover;
+    display: block;
+}
+
+/* PAGE 1 VIDEO UNDER IMAGE */
+
+.home-video {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    background: #000;
+    border-radius: 0;
+}
+
+.home-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* PAGE 2 - PHISHING DEFENSE GUIDE */
+
+#guides .phishing-media {
+    flex: 0 0 45%;
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* TWO PICTURES */
+
+#guides .phishing-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+#guides .guide-image {
+    overflow: hidden;
+    background: rgba(21, 27, 43, 0.92);
+    border: 1px solid #293247;
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+}
+
+#guides .guide-image img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    display: block;
+    border-radius: 7px;
+}
+
+#guides .guide-image h3 {
+    color: #A78BFA;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+/* THREE RED FLAGS */
+
+#guides .phishing-tips {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    background: rgba(21, 27, 43, 0.92);
+    border: 1px solid #293247;
+    border-radius: 10px;
+}
+
+#guides .phishing-tips h3 {
+    color: #A78BFA;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+#guides .phishing-tip-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+#guides .phishing-tip-item:last-child {
+    margin-bottom: 0;
+}
+
+#guides .phishing-tip-item span {
+    min-width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #06B6D4;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#guides .phishing-tip-item p {
+    color: white;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* VIDEO */
+
+#guides .guide-video {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    background: rgba(21, 27, 43, 0.92);
+    border: 1px solid #293247;
+    border-radius: 10px;
+}
+
+#guides .guide-video h3 {
+    color: #A78BFA;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#guides .guide-video video {
+    width: 100%;
+    height: 300px;
+    display: block;
+    object-fit: cover;
+    background: black;
+    border-radius: 7px;
+}
+
+
+
+/* PAGE 3 - RANSOMWARE PROTECTION */
+
+#ransomware .ransomware-media {
+    flex: 0 0 45%;
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* TWO IMAGES */
+
+#ransomware .ransomware-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+#ransomware .ransomware-image {
+    overflow: hidden;
+    background: rgba(21, 27, 43, 0.92);
+    border: 1px solid #293247;
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+}
+
+#ransomware .ransomware-image img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    display: block;
+    border-radius: 7px;
+}
+
+#ransomware .ransomware-image h3 {
+    color: #A78BFA;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+/* SAFETY REMINDERS */
+
+#ransomware .ransomware-tips {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    background: rgba(21, 27, 43, 0.92);
+    border: 1px solid #293247;
+    border-radius: 10px;
+}
+
+#ransomware .ransomware-tips h3 {
+    color: #A78BFA;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+#ransomware .tip-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+#ransomware .tip-item:last-child {
+    margin-bottom: 0;
+}
+
+#ransomware .tip-item span {
+    min-width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #06B6D4;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#ransomware .tip-item p {
+    color: white;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* VIDEO */
+
+#ransomware .ransomware-video {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    background: rgba(21, 27, 43, 0.92);
+    border: 1px solid #293247;
+    border-radius: 10px;
+}
+
+#ransomware .ransomware-video h3 {
+    color: #A78BFA;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#ransomware .ransomware-video video {
+    width: 100%;
+    height: 300px;
+    display: block;
+    object-fit: cover;
+    background: black;
+    border-radius: 7px;
+}
+
+
+/* PAGE 4 - INCIDENT REPORT FORM FIX */
+
+#report {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+#report .content {
+    flex: 1;
+    min-width: 0;
+}
+
+#report .report-media {
+    flex: 0 1 700px;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#report .incident-form {
+    width: 100%;
+    max-width: 460px;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(21, 27, 43, 0.92);
+    border: 2px solid #7C3AED;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#report .incident-form h3 {
+    color: #A78BFA;
+    font-size: 22px;
+    margin-bottom: 3px;
+}
+
+#report .incident-form p {
+    color: white;
+    font-size: 12px;
+}
+
+#report .incident-form label {
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#report .incident-form input,
+#report .incident-form select,
+#report .incident-form textarea {
+    width: 100%;
+    padding: 9px 11px;
+    box-sizing: border-box;
+    border: 1px solid #293247;
+    border-radius: 7px;
+    background: white;
+    color: #222;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+#report .incident-form textarea {
+    resize: vertical;
+    min-height: 75px;
+    max-height: 110px;
+}
+
+#report .incident-form button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    background: #06B6D4;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#report .incident-form button:hover {
+    background: #0891B2;
+}
+
+
+
+/* PAGE 5 - RESOURCE TOOLKIT */
+
+#resources .resource-media {
+    flex: 0 0 50%;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.resource-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.resource-card {
+    background: rgba(21, 27, 43, 0.92);
+    border: 2px solid #7C3AED;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    min-width: 0;
+}
+
+.resource-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.resource-card h3 {
+    color: #A78BFA;
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.resource-card p {
+    color: white;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.resource-card a {
+    display: inline-block;
+    background: #06B6D4;
+    color: white;
+    padding: 8px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.resource-card a:hover {
+    background: #0891B2;
+}
+
+.resource-video {
+    width: 100%;
+    background: rgba(21, 27, 43, 0.92);
+    border: 2px solid #7C3AED;
+    border-radius: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.resource-video h3 {
+    color: #A78BFA;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.resource-video video {
+    width: 100%;
+    height: 400px;
+    display: block;
+    object-fit: cover;
+    background: black;
+    border-radius: 7px;
+}
+
+
+/* CYBERSECURITY CHART */
+
+.cyber-chart {
+    width: 100%;
+    margin: 25px 0;
+    padding: 22px;
+    background: rgba(23, 13, 45, 0.75);
+    border: 1px solid rgba(239, 186, 255, 0.35);
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+.cyber-chart h4 {
+    color: #efbaff;
+    margin-bottom: 8px;
+}
+
+.chart-subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.chart-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 34%;
+    margin-right: 50px;
+    font-size: 12px;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 32% 1fr 50px;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.chart-track {
+    width: 100%;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.chart-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #d946ef, #efbaff);
+    border-radius: 20px;
+}
+
+.chart-row strong {
+    color: #efbaff;
+    text-align: right;
+}
+
+.chart-axis-title {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.cyber-chart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+.cyber-chart-table th,
+.cyber-chart-table td {
+    padding: 12px;
+    border: 1px solid rgba(239, 186, 255, 0.3);
+    text-align: left;
+}
+
+.cyber-chart-table th {
+    color: #efbaff;
+    background: rgba(217, 70, 239, 0.15);
+}
+
+.chart-note,
+.chart-source {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.chart-source a {
+    color: #efbaff;
+    text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .cyber-chart {
+        padding: 15px;
+    }
+
+    .chart-axis {
+        margin-left: 0;
+        margin-right: 50px;
+    }
+
+    .chart-row {
+        grid-template-columns: 1fr 50px;
+        gap: 7px 10px;
+    }
+
+    .chart-row > span {
+        grid-column: 1 / -1;
+    }
+
+    .chart-row .chart-track {
+        grid-column: 1;
+    }
+
+    .chart-row strong {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .cyber-chart-table th,
+    .cyber-chart-table td {
+        padding: 8px;
+        font-size: 13px;
+    }
+}
+
+
+
+/* PAGE 6 - SECURITY FAQs */
+
+#faqs .faq-media {
+    flex: 0 0 50%;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#faqs .faq-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#faqs .faq-card {
+    padding: 15px;
+    background: rgba(21, 27, 43, 0.92);
+    border: 1px solid #293247;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+#faqs .faq-card:hover {
+    background: rgba(6, 182, 212, 0.14);
+    transform: translateY(-3px);
+}
+
+#faqs .faq-card h3 {
+    color: #A78BFA;
+    font-size: 14px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+#faqs .faq-card p {
+    color: white;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#faqs .faq-reminder {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
+    border-radius: 10px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#faqs .faq-reminder h3 {
+    color: white;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+#faqs .faq-reminder p {
+    color: white;
+    font-size: 12px;
+}
+
+
+/* PAGE 7 - ABOUT & CONTACT */
+
+#about .content {
+    flex: 1;
+}
+
+#about .about-image {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+#about .about-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #7C3AED;
+    display: block;
+}
+
+#about .about-credits {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(21, 27, 43, 0.92);
+    border-left: 3px solid #06B6D4;
+    border-radius: 7px;
+}
+
+#about .about-credits h3 {
+    color: #A78BFA;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+#about .about-credits p {
+    color: white;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* CONTACT FORM */
+
+#about .contact-media {
+    flex: 0 0 45%;
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#about .contact-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 25px;
+    background: rgba(21, 27, 43, 0.92);
+    border: 2px solid #7C3AED;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+#about .contact-container h3 {
+    color: #A78BFA;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+#about .contact-container p {
+    color: white;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+#about .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#about .contact-form label {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#about .contact-form input,
+#about .contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #293247;
+    border-radius: 7px;
+    background: white;
+    color: #222;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#about .contact-form textarea {
+    resize: vertical;
+}
+
+#about .contact-form button {
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #06B6D4;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#about .contact-form button:hover {
+    background: #0891B2;
+}
+
+
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #0B0E17;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* FIXED FLOATING FOOTER */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    margin-top: 0;
+}
+body {
+    padding-bottom: 90px;
+}
+
+
+/* FIXED FLOATING FOOTER */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    margin-top: 0;
+}
+
+
+/* MULTI-PAGE LAYOUT, BRANDING, AND STICKY-BOTTOM FOOTER */
+html { min-height: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+header { gap: 22px; }
+.brand { display:flex; align-items:center; gap:12px; color:inherit; text-decoration:none; flex-shrink:0; }
+.brand img { width:50px;; height:75px; object-fit:cover; display:block; }
+.logo { font-size:16px; }
+header nav a.active { color:#06B6D4; font-weight:700; }
+header nav a.active::after { width:100%; }
+.page { flex:1 0 auto; width:100%; }
+.extra-content { margin-top:22px; padding:20px 22px; max-width:620px; background:rgba(255,255,255,0.07); border:1px solid rgba(6, 182, 212, 0.45); border-radius:12px; }
+.extra-content h3 { color:#A78BFA; font-size:18px; margin:0 0 9px; }
+.extra-content p, .extra-content li { color:white; font-size:14px; line-height:1.7; }
+.extra-content ul { padding-left:20px; margin:0 0 18px; }
+.extra-content p { margin-bottom:18px; }
+.extra-content p:last-child, .extra-content ul:last-child { margin-bottom:0; }
+footer { margin-top:auto; min-height:92px; padding:16px 5%; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.footer-brand { display:flex; align-items:center; gap:12px; }
+.footer-brand img { width:50px; height:75px; object-fit:cover; }
+.footer-brand span { font-size:13px; font-weight:700; }
+footer p { margin:0; color:#A78BFA; font-size:12px; }
+@media (max-width:768px) {
+  header { position:relative; }
+  .brand { width:100%; }
+  .brand img { width:60px; height:60px; }
+  header nav { margin:0; justify-content:flex-start; }
+  .page { min-height:auto; }
+  .extra-content { max-width:100%; }
+  footer { justify-content:center; text-align:center; }
+  .footer-brand { justify-content:center; }
+}
+
+.references-section {
+    background: #0B0E17;
+    color: #FFFFFF;
+    padding: 40px 5%;
+}
+
+.references-section h2 {
+    color: #7C3AED;
+    margin-bottom: 25px;
+}
+
+.references-section h3 {
+    color: #06B6D4;
+    margin: 25px 0 15px;
+}
+
+.reference-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.reference-list a {
+    display: block;
+    background: #151B2B;
+    border: 1px solid #293247;
+    padding: 18px;
+    border-radius: 10px;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.reference-list a:hover {
+    border-color: #06B6D4;
+    color: #06B6D4;
+    transform: translateY(-3px);
+}
+
+
+/* MOBILE RESPONSIVE FIX */
+@media (max-width: 768px) {
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        padding-bottom: 0;
+    }
+
+    header {
+        position: relative;
+        height: auto;
+        min-height: 0;
+        padding: 12px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .brand {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .brand img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+    }
+
+    header nav {
+        width: 100%;
+        margin: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+    }
+
+    header nav a {
+        font-size: 12px;
+        padding: 6px 0;
+    }
+
+    .page {
+        min-height: auto;
+        width: 100%;
+        padding: 40px 5%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 25px;
+    }
+
+    .content,
+    .media,
+    .home-media,
+    #guides .phishing-media,
+    #ransomware .ransomware-media,
+    #resources .resource-media,
+    #faqs .faq-media,
+    #about .contact-media,
+    #report .report-media {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex: 0 0 auto;
+    }
+
+    h1 {
+        font-size: clamp(32px, 9vw, 45px);
+        line-height: 1.15;
+        margin-bottom: 18px;
+    }
+
+    h2 {
+        font-size: clamp(29px, 8vw, 42px);
+        line-height: 1.15;
+        margin-bottom: 18px;
+    }
+
+    h3 {
+        font-size: 21px;
+        line-height: 1.3;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .description {
+        max-width: 100%;
+        padding: 18px;
+    }
+
+    .home-image,
+    .home-video {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .home-image img,
+    .home-video video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    #guides .phishing-images,
+    #ransomware .ransomware-images {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #guides .guide-image img,
+    #ransomware .ransomware-image img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    #guides .guide-video video,
+    #ransomware .ransomware-video video,
+    .resource-video video {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+    }
+
+    #report {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #report .incident-form {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .resource-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resource-card {
+        min-width: 0;
+    }
+
+    .resource-card img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    #faqs .faq-container {
+        grid-template-columns: 1fr;
+    }
+
+    #about .contact-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .extra-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .reference-list {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        position: static;
+        width: 100%;
+        min-height: 0;
+        padding: 18px 5%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .footer-brand {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .footer-brand img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 420px) {
+    header nav {
+        gap: 6px 11px;
+    }
+
+    header nav a {
+        font-size: 11px;
+    }
+
+    .page {
+        padding: 30px 16px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 29px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    #guides .phishing-images,
+    #ransomware .ransomware-images,
+    .resource-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ==========================================
+   RESOURCES PAGE - COMPLETE LAYOUT FIX
+========================================== */
+
+#resources.page {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 30px;
+
+    width: 100%;
+    min-height: 100vh;
+    padding: 115px 8% 55px;
+    box-sizing: border-box;
+}
+
+/* MAIN CONTENT */
+
+#resources > .content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: none;
+}
+
+#resources .content h2 {
+    margin-bottom: 25px;
+}
+
+#resources .content h4 {
+    margin-bottom: 25px;
+}
+
+#resources .description {
+    max-width: 520px;
+}
+
+/* CHECKLISTS AND CHART */
+
+#resources .extra-content {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 22px;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+#resources .extra-content h3 {
+    margin-top: 22px;
+}
+
+#resources .extra-content h3:first-child {
+    margin-top: 0;
+}
+
+#resources .cyber-chart {
+    width: 100%;
+    max-width: 850px;
+    margin: 22px auto;
+    padding: 22px;
+    box-sizing: border-box;
+}
+
+#resources .chart-row {
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr) 50px;
+    gap: 10px;
+}
+
+#resources .cyber-chart-table {
+    width: 100%;
+    max-width: 850px;
+    margin: 15px auto;
+    table-layout: fixed;
+}
+
+/* RESOURCE CARDS AND VIDEO */
+
+#resources > .resource-media {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: none;
+
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+#resources .resource-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+#resources .resource-card {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+#resources .resource-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+#resources .resource-card h3 {
+    font-size: 16px;
+}
+
+#resources .resource-card p {
+    font-size: 13px;
+}
+
+#resources .resource-video {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+#resources .resource-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+/* FOOTER */
+
+body:has(#resources) {
+    padding-bottom: 0 !important;
+}
+
+body:has(#resources) footer {
+    position: static !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100%;
+    margin-top: auto;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    #resources.page {
+        padding: 110px 5% 45px;
+    }
+
+    #resources .resource-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #resources .resource-card img {
+        height: 170px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    #resources.page {
+        padding: 35px 5% 40px;
+        gap: 22px;
+    }
+
+    #resources .extra-content {
+        padding: 16px;
+    }
+
+    #resources .cyber-chart {
+        padding: 14px;
+    }
+
+    #resources .chart-axis {
+        margin-left: 0;
+        margin-right: 48px;
+    }
+
+    #resources .chart-row {
+        grid-template-columns: minmax(0, 1fr) 48px;
+        gap: 7px 10px;
+    }
+
+    #resources .chart-row > span {
+        grid-column: 1 / -1;
+    }
+
+    #resources .chart-row .chart-track {
+        grid-column: 1;
+    }
+
+    #resources .chart-row strong {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    #resources .resource-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #resources .resource-card img {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    #resources .cyber-chart-table th,
+    #resources .cyber-chart-table td {
+        padding: 8px;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* ==========================================
+   ABOUT PAGE - SPACING AND LAYOUT FIX
+========================================== */
+
+#about.page {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+
+    width: 100%;
+    min-height: 100vh;
+    gap: 30px;
+    padding: 115px 8% 55px;
+
+    box-sizing: border-box;
+}
+
+/* ABOUT CONTENT */
+
+#about > .content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: none;
+}
+
+#about .content h2 {
+    margin-bottom: 25px;
+}
+
+#about .content h4 {
+    margin-bottom: 20px;
+}
+
+#about .description {
+    max-width: 650px;
+    margin-bottom: 25px;
+}
+
+/* MISSION, VISION AND INFORMATION */
+
+#about .extra-content {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 20px;
+    padding: 22px;
+    box-sizing: border-box;
+}
+
+#about .extra-content h3 {
+    color: #A78BFA;
+    font-size: 20px;
+    margin: 20px 0 10px;
+}
+
+#about .extra-content h3:first-child {
+    margin-top: 0;
+}
+
+#about .extra-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* ABOUT IMAGE */
+
+#about .about-image {
+    width: 100%;
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+#about .about-image img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #7C3AED;
+}
+
+/* CREDITS AND REFERENCES */
+
+#about .about-credits {
+    width: 100%;
+    margin-top: 25px;
+    padding: 22px;
+    box-sizing: border-box;
+}
+
+#about .references-section {
+    width: 100%;
+}
+
+#about .references-section h3 {
+    color: #A78BFA;
+    font-size: 20px;
+    margin: 15px 0 12px;
+}
+
+#about .reference-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+#about .reference-list a {
+    display: block;
+    padding: 12px 15px;
+    background: rgba(6, 182, 212, 0.08);
+    border: 1px solid #293247;
+    border-radius: 8px;
+    color: #efbaff;
+    font-size: 13px;
+    line-height: 1.5;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+    transition: 0.3s ease;
+}
+
+#about .reference-list a:hover {
+    background: rgba(6, 182, 212, 0.16);
+    border-color: #06B6D4;
+}
+
+/* CONTACT SECTION */
+
+#about > .contact-media {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+#about .contact-container {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 28px;
+    box-sizing: border-box;
+}
+
+#about .contact-container h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+#about .contact-container p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#about .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#about .contact-form label {
+    margin-top: 5px;
+}
+
+#about .contact-form input,
+#about .contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#about .contact-form textarea {
+    min-height: 130px;
+}
+
+/* FOOTER */
+
+body:has(#about) {
+    padding-bottom: 0 !important;
+}
+
+body:has(#about) footer {
+    position: static !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100%;
+    margin-top: 0;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+    #about.page {
+        padding: 110px 5% 45px;
+    }
+
+    #about .about-image {
+        max-width: 100%;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+    #about.page {
+        gap: 22px;
+        padding: 35px 5% 40px;
+    }
+
+    #about .extra-content,
+    #about .about-credits {
+        padding: 16px;
+    }
+
+    #about .about-image img {
+        height: 220px;
+    }
+
+    #about .reference-list {
+        grid-template-columns: 1fr;
+    }
+
+    #about .contact-container {
+        padding: 18px;
+    }
+
+    #about .contact-container h3 {
+        font-size: 21px;
+    }
+}
