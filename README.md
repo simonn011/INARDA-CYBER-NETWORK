@@ -45,11 +45,6 @@ The website provides information about phishing, ransomware, online scams, and w
 
 6. Project Folder Structure
 
-
-## 6. Project Folder Structure
-
-The project files are organized into folders to keep the website organized and easy to maintain.
-
 ```
 INARDA-CYBER-NETWORK/
 │
