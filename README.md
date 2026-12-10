@@ -46,20 +46,37 @@ The website provides information about phishing, ransomware, online scams, and w
 6. Project Folder Structure
 
 
+## 6. Project Folder Structure
+
+The project files are organized into folders to keep the website organized and easy to maintain.
+
+```
 INARDA-CYBER-NETWORK/
 │
 ├── index.html
-├── guides.html
-├── ransomware.html
-├── report.html
-├── resources.html
-├── faqs.html
-├── about.html
-├── style.css
+│
+├── pages/
+│   ├── guides.html
+│   ├── ransomware.html
+│   ├── report.html
+│   ├── resources.html
+│   ├── faqs.html
+│   └── about.html
+│
+├── css/
+│   └── style.css
 │
 ├── images/
+│   └── (Website images)
 │
-└── videos/
+├── media/
+│   └── (Website videos and other media)
+│
+├── docs/
+│   └── DESIGN_NOTES.md
+│
+└── README.md
+```
 
 
 7. Live Website
