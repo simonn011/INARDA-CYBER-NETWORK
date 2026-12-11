@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
 :root {
     --bg-main: #0B0E17;
     --primary: #7C3AED;
@@ -7,9 +9,6 @@
     --text-secondary: #CBD5E1;
     --border-color: #293247;
 }
-
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 * {
     margin: 0;
@@ -1792,3 +1791,23 @@ body:has(#about) footer {
         font-size: 21px;
     }
 }
+
+
+/* RESOURCES PAGE CHART BAR WIDTHS */
+
+.bar-sms {
+    width: 95.17%;
+}
+
+.bar-hacking {
+    width: 13%;
+}
+
+.bar-phishing {
+    width: 10.17%;
+}
+
+.bar-cyberbullying {
+    width: 1.83%;
+}
+
